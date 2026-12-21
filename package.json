@@ -1,0 +1,70 @@
+{
+  "name": "qiji-vault",
+  "productName": "Qiji",
+  "version": "1.0.0",
+  "private": true,
+  "description": "栖集 · 本地创意素材库",
+  "author": "Domilo",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "vite build && electron .",
+    "build": "vite build",
+    "test": "node --test tests/*.test.cjs",
+    "cli": "node desktop/cli.cjs",
+    "postinstall": "node node_modules/electron/install.js",
+    "test:ui": "vite build && node tests/ui.cjs",
+    "format": "prettier --write src desktop tests icon.cjs vite.config.mjs package.json index.html",
+    "dist:win": "vite build && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "42.6.1",
+    "electron-builder": "26.15.3",
+    "lucide-react": "0.468.0",
+    "pdfjs-dist": "5.6.205",
+    "playwright-core": "1.60.0",
+    "prettier": "3.8.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.180.0",
+    "vite": "6.4.3"
+  },
+  "build": {
+    "appId": "io.github.domilo.qiji",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "desktop/**",
+      "icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "samples",
+        "to": "samples"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "栖集",
+      "artifactName": "Qiji-Setup-${version}.exe"
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ]
+  },
+  "dependencies": {
+    "image-size": "2.4.0"
+  }
+}
